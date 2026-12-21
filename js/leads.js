@@ -578,6 +578,7 @@
     if (state.ready) render();
   });
 
-  // GA4 cruza estas filas (mes, campana, leads, calificados, ventas, monto) con Google Ads y su trafico.
-  window.TierraFilmsLeads = { init, render, detectObjective, results: () => state.results, load: () => init() };
+  // GA4 (núcleo compartido, js/nucleo-fuentes.js) cruza estas filas (mes, campaña, leads, calificados, ventas,
+  // monto) con Google Ads y su tráfico.
+  window.TierraFilmsLeads = { init, render, detectObjective, results: () => state.results, load: () => (state.ready ? state.loading : init()) };
 })();

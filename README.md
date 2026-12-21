@@ -703,7 +703,9 @@ El iframe apunta a `/crm/embed?slug=tierrafilms`, requiere la sesión autorizada
 
 ## GA4 (tráfico × Google Ads × CRM)
 
-Pestaña **GA4** del panel lateral (`js/ga4.js`). Sigue lo que pasa con cada clic de Google Ads una vez pagado:
+Pestaña **GA4** del panel lateral. El módulo viene del núcleo compartido de los tableros,
+[tablero-nucleo](https://github.com/jorgeluis666/tablero-nucleo): se mejora allí y llega a todas las marcas. Este
+tablero le da sus datos en `js/nucleo-fuentes.js` y lo ubica después de Leads en `tablero.config.json`. Sigue lo que pasa con cada clic de Google Ads una vez pagado:
 
 ```
 clics (Ads) → sesiones (GA4) → eventos clave (GA4) → leads reales (CRM) → calificados → ventas
@@ -722,17 +724,18 @@ clics (Ads) → sesiones (GA4) → eventos clave (GA4) → leads reales (CRM) �
   tráfico `google / cpc` es suyo (la tabla lo dice). Con varias, lo que no se empareje por nombre queda como
   «Sin cruzar» en vez de repartirse a ojo.
 
-Datos: `data/ga4-tierra-films.json`, que escribe `scripts/sync-ga4.js` (sin dependencias: firma el JWT con
-`crypto`) y que el build incrusta como `window.TIERRA_FILMS_GA4`. Sin el archivo el módulo explica cómo activarlo.
+Datos: el workflow *Publicar en GitHub Pages* descarga el núcleo y lee GA4 al publicar (`nucleo/scripts/datos.mjs`).
+Quedan en `data/ga4.local.json`, ignorado por git, y viajan solo dentro del HTML cifrado. Sin los secrets el módulo
+explica cómo activarlo, y el tablero se publica igual.
 
 Puesta en marcha (una vez):
 
 1. En GA4 → Admin → Acceso a la propiedad, dar rol **Lector** a una cuenta de servicio de Google Cloud con la API
    *Google Analytics Data* activada.
-2. Secrets del repositorio: `TF_GA4_PROPERTY_ID` (id **numérico** de la propiedad, en Admin → Detalles de la
-   propiedad; no el `G-…`) y `TF_GA4_CREDENTIALS` (el JSON de la cuenta de servicio).
-3. Lanzar el workflow **Sincronizar GA4** (después corre solo a las 06:50 de Lima). Prueba local:
-   `node --test scripts/ga4.test.cjs`.
+2. Secrets del repositorio: `GA4_PROPERTY_ID` (id **numérico** de la propiedad, en Admin → Detalles de la
+   propiedad; no el `G-…`) y `GA4_CREDENTIALS` (el JSON de la cuenta de servicio).
+3. Volver a publicar el tablero (después se publica solo a las 07:20 de Lima). Las pruebas del módulo están en
+   el núcleo: `npm test` en tablero-nucleo.
 
 Para que «Eventos clave» y la tasa signifiquen contactos, en GA4 deben estar marcados como evento clave solo los
 eventos de contacto (formulario, WhatsApp). La tabla «Eventos clave de google / cpc» muestra cuáles se cuentan.

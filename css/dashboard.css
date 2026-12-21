@@ -5411,34 +5411,3 @@ button.topbar-pill {
 .competitiveness-heading{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.competitiveness-toggle{display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;padding:6px 0;color:#9ca3af;font:600 13px Inter,Arial,sans-serif;cursor:pointer}.competitiveness-track{display:inline-block;position:relative;width:36px;height:20px;border-radius:20px;background:#d1d5db;transition:background .15s}.competitiveness-track:after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;background:white;border-radius:50%;transition:transform .15s}.competitiveness-toggle[aria-checked="true"]{color:#2563eb}.competitiveness-toggle[aria-checked="true"] .competitiveness-track{background:#2563eb}.competitiveness-toggle[aria-checked="true"] .competitiveness-track:after{transform:translateX(16px)}.competitiveness-toggle:focus-visible{outline:2px solid #2563eb;outline-offset:4px}.competitiveness-cards{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:8px;overflow-x:auto;padding:6px 0 12px}.competitiveness-cards .kpi-pill{min-width:140px}.ads-visibility[hidden],[id="kpi-strip"][hidden],[id="gp-g-kpis"][hidden]{display:none!important}.gasto-period-panel>.ads-visibility,.gp-period-panel>.ads-visibility{border:0;padding:0;margin:12px 0 0}
 
 .competitiveness-standard-strip,.gasto-group-kpis{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(125px,1fr)!important;grid-template-columns:none!important;gap:8px!important;overflow-x:auto!important;padding-bottom:8px!important}.competitiveness-standard-strip>div{border:1px solid #e2e8f0;border-radius:10px;padding:12px;min-width:125px;background:#fff}.competitiveness-standard-strip dt,.competitiveness-standard-strip .kpi-pill>span{font-size:10px!important;line-height:1.4;color:#64748b;font-weight:700;text-transform:uppercase}.competitiveness-standard-strip dd{margin:6px 0 0;font-size:20px;font-weight:700}.competitiveness-standard-strip .kpi-pill>strong{font-size:20px!important}.competitiveness-standard-strip[hidden],.competitiveness-block-cards[hidden]{display:none!important}.gasto-camp-heading>.competitiveness-toggle,.gp-camp-heading>.competitiveness-toggle{margin:5px 0}.competitiveness-cards{min-width:0;max-width:100%}.gasto-camp-block,.gp-camp-block{min-width:0}
-
-/* ── GA4 (js/ga4.js) ── */
-.ga4-filters { grid-template-columns: minmax(180px, 260px) minmax(200px, 1fr) minmax(150px, 220px); }
-.grid-ga4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
-@media (max-width: 1100px) { .grid-ga4 { grid-template-columns: 1fr; } }
-.ga4-panel { margin-top: 20px; }
-.ga4-step { display: grid; grid-template-columns: 170px 1fr 70px; grid-template-rows: auto auto; column-gap: 12px; align-items: center; margin-bottom: 12px; }
-.ga4-step-lbl { font-size: 12px; font-weight: 700; color: var(--ink); }
-.ga4-step-bar { height: 12px; border-radius: 6px; background: #e2e8f0; overflow: hidden; }
-.ga4-step-bar i { display: block; height: 100%; border-radius: 6px; background: var(--brand); }
-.ga4-step-val { font-size: 13px; font-weight: 800; text-align: right; }
-.ga4-step-rate { grid-column: 2 / 4; margin-top: 2px; color: #94a3b8; font-size: 10px; font-weight: 600; }
-.ga4-note { margin-bottom: 10px; padding: 11px 13px; border: 1px solid var(--border); border-left-width: 3px; border-radius: 8px; background: #fff; font-size: 12px; line-height: 1.5; color: #334155; }
-.ga4-note.err { border-left-color: var(--red); background: #fef2f2; }
-.ga4-note.warn { border-left-color: #d97706; background: #fffbeb; }
-.ga4-note.info { border-left-color: var(--brand); background: var(--brand-soft); }
-.ga4-note.ok { border-left-color: var(--green); background: var(--green-soft); }
-.ga4-table { min-width: 1380px; }
-.ga4-table td.ga4-ga, .ga4-ga-head { background: #f5f9ff; }
-.ga4-ga-head { color: var(--brand-text) !important; }
-.ga4-table td.ga4-crm { background: #eff6ff; }
-.ga4-table td.ga4-ok { color: var(--green-text); font-weight: 700; }
-.ga4-table td.ga4-mid { color: #b45309; font-weight: 700; }
-.ga4-table td.ga4-bad { color: #b91c1c; font-weight: 800; }
-.ga4-events { display: flex; flex-wrap: wrap; gap: 10px; }
-.ga4-ev { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; background: #fff; font-size: 12px; }
-.ga4-ev b { font-size: 15px; }
-.ga4-ev small { color: #94a3b8; font-weight: 600; }
-
-#ga4-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 1100px) { #ga4-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

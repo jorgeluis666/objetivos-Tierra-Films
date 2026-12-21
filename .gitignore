@@ -12,6 +12,8 @@ __pycache__/
 # Private generated PDF attachments
 native-report-output/
 
+# Núcleo compartido: se descarga al publicar, y los datos de sus módulos no se suben (repo público)
+nucleo/
 # Agregados del CRM de leads: solo existen en el runner durante el build (repositorio publico)
 data/crm-resumen.local.json
 *.local.json

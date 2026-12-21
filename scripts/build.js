@@ -39,6 +39,12 @@ function encryptPage(html, password) {
 
 function main() {
   let html = readFile('index.html');
+
+  // Núcleo compartido (tablero-nucleo): módulos como GA4, iguales en todos los tableros. El workflow lo
+  // descarga en nucleo/; sin él (un build local) el tablero sale sin esos módulos.
+  const nucleo = path.join(ROOT, 'nucleo', 'build', 'incrustar.cjs');
+  if (fs.existsSync(nucleo)) html = require(nucleo)(html, ROOT);
+  else console.warn('[build] sin nucleo/: el tablero sale sin los módulos del núcleo');
   const visibility = JSON.stringify(require('./visibility-reader').read(ROOT)).replace(/</g, '\\u003c');
   html = html.replace('</head>', () => `<script>window.NEXUS_ADS_VISIBILITY = ${visibility};</script></head>`);
   // Al incrustar el CSS la ruta pasa a resolverse desde dist/index.html,
@@ -49,11 +55,6 @@ function main() {
   // Copia local de las carpetas de Drive (scripts/drive-snapshot.py); opcional.
   const snapshot = fs.existsSync(path.join(ROOT, 'data/drive-snapshot.json'))
     ? readFile('data/drive-snapshot.json').replace(/</g, '\\u003c')
-    : 'null';
-
-  // GA4 (scripts/sync-ga4.js): opcional, el modulo muestra como activarlo mientras no exista.
-  const ga4 = fs.existsSync(path.join(ROOT, 'data/ga4-tierra-films.json'))
-    ? readFile('data/ga4-tierra-films.json').replace(/</g, '\\u003c')
     : 'null';
 
   // CRM de la hoja (scripts/fetch-crm-resumen.js): solo agregados, nunca en el repositorio publico. El archivo
@@ -104,7 +105,7 @@ function main() {
     console.warn(`[build] sin data/reglas.json: los avisos no se ordenan por hito (${error.message})`);
   }
 
-  html = html.replace('</head>', () => `<script>window.TIERRA_FILMS_RETAIL_DATA = ${data};window.TIERRA_FILMS_DRIVE_SNAPSHOT = ${snapshot};window.TIERRA_FILMS_CRM = ${crmJson};window.TIERRA_FILMS_ALERTAS = ${alertasJson};window.TIERRA_FILMS_REGLAS = ${reglasJson};window.TIERRA_FILMS_GA4 = ${ga4};window.TIERRA_FILMS_CRM_RESUMEN = ${nexusCrm};</script></head>`);
+  html = html.replace('</head>', () => `<script>window.TIERRA_FILMS_RETAIL_DATA = ${data};window.TIERRA_FILMS_DRIVE_SNAPSHOT = ${snapshot};window.TIERRA_FILMS_CRM = ${crmJson};window.TIERRA_FILMS_ALERTAS = ${alertasJson};window.TIERRA_FILMS_REGLAS = ${reglasJson};window.TIERRA_FILMS_CRM_RESUMEN = ${nexusCrm};</script></head>`);
 
   try {
     fs.rmSync(DIST_DIR, { recursive: true, force: true });

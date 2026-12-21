@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/dashboard.css?v=1.43.0">
+<link rel="stylesheet" href="css/dashboard.css?v=1.44.0">
 <style>
   .reservations-total-row td { height: auto !important; padding: 10px 12px !important; border-top: 1px solid var(--border) !important; color: #0f172a !important; background: #f8fbff; font-size: 13px; font-weight: 700; vertical-align: middle; }
   .reservations-total-row .total-label { text-align: right; }
@@ -34,7 +34,7 @@
 <body>
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <div class="s-brand"><div class="s-title">Tierra Films</div><div class="s-sub">BI Agencia Lima Retail <span class="app-version">v1.43.0</span></div></div>
+    <div class="s-brand"><div class="s-title">Tierra Films</div><div class="s-sub">BI Agencia Lima Retail <span class="app-version">v1.44.0</span></div></div>
     <div class="s-group-lbl">Módulos activos</div>
     <button title="Gasto publicitario" class="s-item active" type="button" data-view-target="view-obj">
       <div class="s-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
@@ -63,10 +63,6 @@
     </button>
     <!-- El constructor de enlaces etiquetados: arma las direcciones de los anuncios en el
          navegador. Es lo que después deja a cada lead emparejado con la palabra que lo trajo. -->
-    <button title="GA4" class="s-item" type="button" data-view-target="view-ga4">
-      <div class="s-icon"><svg viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="11"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/></svg></div>
-      <div class="s-text"><div class="s-title-nav">GA4</div><div class="s-desc-nav">Tráfico × Ads × CRM</div></div>
-    </button>
     <button title="Enlaces UTM" class="s-item" type="button" data-view-target="view-utm">
       <div class="s-icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
       <div class="s-text"><div class="s-title-nav">Enlaces UTM</div><div class="s-desc-nav">Etiquetas para los anuncios</div></div>
@@ -392,91 +388,6 @@
 
       <!-- Constructor de enlaces etiquetados. No pide nada a ninguna API: arma las direcciones
            en el navegador y se copian al anuncio. Lo que escribas no se guarda al recargar. -->
-      <section class="view" id="view-ga4">
-        <h1 class="section-title">GA4 · Tráfico cruzado con Google Ads y el CRM</h1>
-        <p class="section-desc">Qué pasa con cada clic después de pagarlo: cuántos llegan al sitio (GA4), cuánto se quedan, cuántos dejan un contacto, y cuántos de esos contactos son leads reales, califican y compran según el CRM. Se cruza por campaña, palabra clave y página de destino gracias a los UTM del sufijo de URL.</p>
-        <div class="data-notice" id="ga4-empty" role="status" hidden></div>
-        <div id="ga4-content" hidden>
-          <div class="retail-filters ga4-filters" id="ga4-filters"></div>
-          <div class="kpi-strip" id="ga4-kpis" aria-label="Resumen de GA4 cruzado"></div>
-
-          <div class="grid-ga4">
-            <div class="panel">
-              <div class="panel-head"><div>
-                <div class="panel-title">Del clic a la venta</div>
-                <div class="panel-sub">Cada paso con su porcentaje sobre el anterior</div>
-              </div></div>
-              <div id="ga4-funnel"></div>
-            </div>
-            <div class="panel">
-              <div class="panel-head"><div>
-                <div class="panel-title">Lectura</div>
-                <div class="panel-sub">Lo que el cruce señala</div>
-              </div></div>
-              <div id="ga4-lectura"></div>
-            </div>
-          </div>
-
-          <div class="panel ga4-panel">
-            <div class="panel-head"><div>
-              <div class="panel-title">Clics, sesiones, eventos clave y leads por mes</div>
-              <div class="panel-sub">Barras: clics de Google Ads y sesiones de GA4 · líneas (eje derecho): eventos clave y leads reales</div>
-            </div></div>
-            <div class="chart-wrap h-260"><canvas id="chart-ga4-months" role="img" aria-label="Clics, sesiones, eventos clave y leads por mes"></canvas></div>
-          </div>
-
-          <div class="panel ga4-panel">
-            <div class="panel-head"><div>
-              <div class="panel-title">Campañas: Google Ads, GA4 y CRM</div>
-              <div class="panel-sub">Azul: lo que mide GA4 · celeste: el CRM (la hoja de leads, o lo que completa el cliente en Leads). «Llegan a GA4» = sesiones ÷ clics.</div>
-            </div></div>
-            <div class="table-scroll">
-              <table class="data-table ga4-table">
-                <thead>
-                  <tr class="crm-group-row"><th colspan="5">Google Ads</th><th class="ga4-ga-head" colspan="6">GA4</th><th class="crm-client crm-client-group" colspan="4">CRM</th></tr>
-                  <tr><th>Campaña</th><th class="num">Inversión</th><th class="num">Clics</th><th class="num">CTR</th><th class="num">Conv.</th><th class="num">Sesiones</th><th class="num">Llegan a GA4</th><th class="num">Permanencia</th><th class="num">Eventos clave</th><th class="num">Tasa</th><th class="num">Costo c/u</th><th class="num">Leads reales</th><th class="num">Calificados / cotizados</th><th class="num">Ventas</th><th class="num">CPL real</th></tr>
-                </thead>
-                <tbody id="ga4-campaigns-body"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="grid-ga4">
-            <div class="panel">
-              <div class="panel-head"><div>
-                <div class="panel-title">Palabras clave</div>
-                <div class="panel-sub">El <code>utm_term</code> ({keyword}) de GA4 frente al informe de palabras clave del mes (clics y costo solo con un mes elegido)</div>
-              </div></div>
-              <div class="table-scroll">
-                <table class="data-table">
-                  <thead><tr><th>Palabra</th><th class="num">Sesiones</th><th class="num">Permanencia</th><th class="num">Ev. clave</th><th class="num">Tasa</th><th class="num">Leads CRM</th><th class="num">Clics Ads</th><th class="num">Costo</th><th class="num">Costo/ev.</th></tr></thead>
-                  <tbody id="ga4-terms-body"></tbody>
-                </table>
-              </div>
-            </div>
-            <div class="panel">
-              <div class="panel-head"><div>
-                <div class="panel-title">Páginas de destino</div>
-                <div class="panel-sub">A dónde llegan los clics pagados y qué hacen ahí</div>
-              </div></div>
-              <div class="table-scroll">
-                <table class="data-table">
-                  <thead><tr><th>Página</th><th class="num">Sesiones</th><th class="num">Permanencia</th><th class="num">Interacción</th><th class="num">Ev. clave</th><th class="num">Tasa</th></tr></thead>
-                  <tbody id="ga4-landing-body"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel ga4-panel">
-            <div class="panel-head"><div>
-              <div class="panel-title">Eventos clave de google / cpc</div>
-              <div class="panel-sub">Qué se está contando como conversión en GA4</div>
-            </div></div>
-            <div id="ga4-events" class="ga4-events"></div>
-          </div>
-        </div>
-      </section>
 
       <section class="view" id="view-utm">
         <h1 class="section-title">Enlaces UTM · etiquetas para los anuncios</h1>
@@ -489,22 +400,21 @@
     </div>
   </main>
 </div>
-<script src="js/alertas-core.js?v=1.43.0"></script>
-<script src="js/drive-sync.js?v=1.43.0"></script>
-<script src="js/objectives.js?v=1.43.0"></script>
-<script src="js/projections.js?v=1.43.0"></script>
-<script src="js/keywords.js?v=1.43.0"></script>
-<script src="js/search-insights.js?v=1.43.0"></script>
-<script src="js/segmentation.js?v=1.43.0"></script>
-<script src="js/report-week.js?v=1.43.0"></script>
-<script src="js/leads.js?v=1.43.0"></script>
+<script src="js/alertas-core.js?v=1.44.0"></script>
+<script src="js/drive-sync.js?v=1.44.0"></script>
+<script src="js/objectives.js?v=1.44.0"></script>
+<script src="js/projections.js?v=1.44.0"></script>
+<script src="js/keywords.js?v=1.44.0"></script>
+<script src="js/search-insights.js?v=1.44.0"></script>
+<script src="js/segmentation.js?v=1.44.0"></script>
+<script src="js/report-week.js?v=1.44.0"></script>
+<script src="js/leads.js?v=1.44.0"></script>
 <script src="js/crm-nexus.js?v=1"></script>
-<script src="js/ga4.js?v=1.43.0"></script>
-<script src="js/utm-builder.js?v=1.43.0"></script>
-<script src="js/navigation.js?v=1.43.0"></script>
-<script src="js/sidebar.js?v=1.43.0"></script>
-<script src="js/notificaciones.js?v=1.43.0"></script>
-<script src="js/acciones.js?v=1.43.0"></script>
+<script src="js/utm-builder.js?v=1.44.0"></script>
+<script src="js/navigation.js?v=1.44.0"></script>
+<script src="js/sidebar.js?v=1.44.0"></script>
+<script src="js/notificaciones.js?v=1.44.0"></script>
+<script src="js/acciones.js?v=1.44.0"></script>
 <script src="js/ads-visibility.js"></script>
 </body>
 </html>

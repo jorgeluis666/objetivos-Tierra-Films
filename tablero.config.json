@@ -1,0 +1,7 @@
+{
+  "marca": "Tierra Films",
+  "moneda": "S/.",
+  "modulos": {
+    "ga4": { "activo": true, "despuesDe": "view-leads", "descripcion": "Tráfico × Ads × CRM" }
+  }
+}

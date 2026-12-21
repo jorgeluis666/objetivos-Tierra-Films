@@ -43,13 +43,6 @@
       source: 'Fuente: CRM de Nexus y feedback del cliente',
       footer: 'Los leads del cliente no se guardan en el repositorio',
     },
-    'view-ga4': {
-      title: 'GA4',
-      caption: 'Tráfico × Ads × CRM',
-      status: 'GA4 cruzado con Google Ads y el CRM',
-      source: 'Fuente: GA4, Gasto publicitario y CRM de Leads',
-      footer: 'El tráfico de pago, del clic a la venta',
-    },
     'view-utm': {
       title: 'Enlaces UTM',
       caption: 'Etiquetas para los anuncios',
@@ -58,6 +51,8 @@
       footer: 'Copia cada enlace al anuncio que le corresponde',
     },
   };
+  // Vistas de los módulos del núcleo compartido (tablero-nucleo), como GA4.
+  Object.assign(VIEW_META, window.LRModulos?.metas() || {});
 
   function storedView() {
     try {
@@ -99,13 +94,13 @@
     document.getElementById('footer-source').textContent = meta.source;
     document.getElementById('footer-status').textContent = meta.footer;
     saveView(viewId);
+    window.LRModulos?.abrir(viewId);
 
     if (viewId === 'view-projection') window.TierraFilmsProjections?.init();
     if (viewId === 'view-keywords') window.TierraFilmsKeywords?.init();
     if (viewId === 'view-segmentation') window.TierraFilmsSegmentation?.render();
     if (viewId === 'view-week') window.TierraFilmsWeekReport?.init();
     if (viewId === 'view-leads') window.TierraFilmsLeads?.init();
-    if (viewId === 'view-ga4') window.TierraFilmsGa4?.init();
     if (viewId === 'view-utm') window.TierraFilmsUtm?.init();
     if (viewId === 'view-obj') {
       window.TierraFilmsRefreshLabels?.();

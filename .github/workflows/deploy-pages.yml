@@ -7,9 +7,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # El CRM de leads se lee al publicar (scripts/fetch-crm-resumen.js): sin una publicacion diaria, el cruce de GA4
-  # mostraria los leads de la ultima vez que cambio algo mas.
-  # 07:20 de Lima, despues de las lecturas de Drive (06:30) y de GA4 (06:50).
+  # 07:20 de Lima, despues de las lecturas de Drive (06:30). El CRM de leads (scripts/fetch-crm-resumen.js) y los
+  # modulos del nucleo, como GA4, se leen al publicar: sin una publicacion diaria mostrarian lo de la ultima vez.
   schedule:
     - cron: '20 12 * * *'
 
@@ -38,9 +37,6 @@ jobs:
       - name: Verificar los enlaces UTM
         run: node --test scripts/utm-builder.test.cjs
 
-      - name: Verificar el cruce de GA4
-        run: node --test scripts/ga4.test.cjs
-
       # CRM de leads para el cruce del modulo GA4 (apps-script/crm-resumen.gs, sobre la hoja que revisa Nexus).
       # Solo agregados; queda en data/crm-resumen.local.json (ignorado por git) y viaja dentro del HTML cifrado.
       # Si falla, avisa y el tablero se publica sin el.
@@ -49,6 +45,23 @@ jobs:
           TF_CRM_RESUMEN_URL: ${{ secrets.TF_CRM_RESUMEN_URL }}
           TF_CRM_RESUMEN_TOKEN: ${{ secrets.TF_CRM_RESUMEN_TOKEN }}
         run: node scripts/fetch-crm-resumen.js
+
+      # Núcleo compartido (tablero-nucleo): los módulos comunes a todos los tableros, como GA4.
+      # NUCLEO_REF (variable del repo) fija una versión; sin ella, la última de main.
+      - name: Núcleo compartido
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: jorgeluis666/tablero-nucleo
+          ref: ${{ vars.NUCLEO_REF || 'main' }}
+          path: nucleo
+
+      # Datos de los módulos del núcleo. Quedan en *.local.json (ignorados) y viajan solo dentro del HTML
+      # cifrado. Sin sus secrets el módulo muestra cómo conectarlo; nunca para la publicación.
+      - name: Datos del núcleo (GA4)
+        env:
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GA4_CREDENTIALS: ${{ secrets.GA4_CREDENTIALS }}
+        run: node nucleo/scripts/datos.mjs
 
       - name: Build
         env:
