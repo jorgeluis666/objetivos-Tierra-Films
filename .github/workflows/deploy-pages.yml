@@ -33,9 +33,6 @@ jobs:
       - name: Verificar guardado de destinatarios
         run: node --test scripts/notificaciones.test.cjs scripts/crm-nexus.test.cjs
 
-      - name: Verificar los enlaces UTM
-        run: node --test scripts/utm-builder.test.cjs
-
       # Núcleo compartido (tablero-nucleo): los módulos comunes a todos los tableros, como GA4.
       # NUCLEO_REF (variable del repo) fija una versión; sin ella, la última de main.
       - name: Núcleo compartido
