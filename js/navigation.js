@@ -51,6 +51,8 @@
       footer: 'Copia cada enlace al anuncio que le corresponde',
     },
   };
+  // Vistas de los módulos del núcleo compartido (tablero-nucleo), como GA4.
+  Object.assign(VIEW_META, window.LRModulos?.metas() || {});
 
   function storedView() {
     try {
@@ -92,6 +94,7 @@
     document.getElementById('footer-source').textContent = meta.source;
     document.getElementById('footer-status').textContent = meta.footer;
     saveView(viewId);
+    window.LRModulos?.abrir(viewId);
 
     if (viewId === 'view-projection') window.TierraFilmsProjections?.init();
     if (viewId === 'view-keywords') window.TierraFilmsKeywords?.init();

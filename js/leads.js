@@ -578,5 +578,7 @@
     if (state.ready) render();
   });
 
-  window.TierraFilmsLeads = { init, render, detectObjective };
+  // GA4 (núcleo compartido, js/nucleo-fuentes.js) cruza estas filas (mes, campaña, leads, calificados, ventas,
+  // monto) con Google Ads y su tráfico.
+  window.TierraFilmsLeads = { init, render, detectObjective, results: () => state.results, load: () => (state.ready ? state.loading : init()) };
 })();
