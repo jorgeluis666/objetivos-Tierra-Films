@@ -50,13 +50,6 @@
       source: 'Fuente: GA4, Google Ads y CRM, cruzados por Nexus',
       footer: 'Los datos de GA4 y del CRM no se guardan en el repositorio',
     },
-    'view-utm': {
-      title: 'Enlaces UTM',
-      caption: 'Etiquetas para los anuncios',
-      status: 'Se arma en el navegador, no consulta nada',
-      source: 'Fuente: lo que escribes aquí',
-      footer: 'Copia cada enlace al anuncio que le corresponde',
-    },
   };
   // Vistas de los módulos del núcleo compartido (tablero-nucleo), como GA4.
   Object.assign(VIEW_META, window.LRModulos?.metas() || {});
@@ -109,7 +102,6 @@
     if (viewId === 'view-week') window.TierraFilmsWeekReport?.init();
     if (viewId === 'view-leads') window.TierraFilmsLeads?.init();
     if (viewId === 'view-ga4') window.TierraFilmsGa4?.init();
-    if (viewId === 'view-utm') window.TierraFilmsUtm?.init();
     if (viewId === 'view-obj') {
       window.TierraFilmsRefreshLabels?.();
       window.setTimeout(() => window.dispatchEvent(new Event('resize')), 0);
