@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/dashboard.css?v=1.44.0">
+<link rel="stylesheet" href="css/dashboard.css?v=1.45.0">
 <style>
   .reservations-total-row td { height: auto !important; padding: 10px 12px !important; border-top: 1px solid var(--border) !important; color: #0f172a !important; background: #f8fbff; font-size: 13px; font-weight: 700; vertical-align: middle; }
   .reservations-total-row .total-label { text-align: right; }
@@ -34,7 +34,7 @@
 <body>
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <div class="s-brand"><div class="s-title">Tierra Films</div><div class="s-sub">BI Agencia Lima Retail <span class="app-version">v1.44.0</span></div></div>
+    <div class="s-brand"><div class="s-title">Tierra Films</div><div class="s-sub">BI Agencia Lima Retail <span class="app-version">v1.45.0</span></div></div>
     <div class="s-group-lbl">Módulos activos</div>
     <button title="Gasto publicitario" class="s-item active" type="button" data-view-target="view-obj">
       <div class="s-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
@@ -60,6 +60,11 @@
     <button title="Leads" class="s-item" type="button" data-view-target="view-leads">
       <div class="s-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></div>
       <div class="s-text"><div class="s-title-nav">Leads</div><div class="s-desc-nav">CRM conectado y feedback</div></div>
+    </button>
+    <!-- GA4: lo calcula y lo muestra Nexus (cruce GA4 × Google Ads × CRM); aquí solo se enmarca. -->
+    <button title="GA4" class="s-item" type="button" data-view-target="view-ga4">
+      <div class="s-icon"><svg viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="11"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/></svg></div>
+      <div class="s-text"><div class="s-title-nav">GA4</div><div class="s-desc-nav">Tráfico × Ads × CRM</div></div>
     </button>
     <!-- El constructor de enlaces etiquetados: arma las direcciones de los anuncios en el
          navegador. Es lo que después deja a cada lead emparejado con la palabra que lo trajo. -->
@@ -386,6 +391,15 @@
         </div>
       </section>
 
+      <!-- GA4 cruzado con Google Ads y el CRM. Lo lee y lo cruza Nexus; este tablero no guarda ni procesa
+           datos de GA4. La vista es de solo lectura y pide la misma clave que el CRM conectado. -->
+      <section class="view" id="view-ga4">
+        <h1 class="section-title">GA4 · Tráfico cruzado con Google Ads y el CRM</h1>
+        <p class="section-desc">Qué pasa con cada clic después de pagarlo: cuántos llegan al sitio, cuánto se quedan, cuántos dejan un contacto y cuántos de esos contactos son leads reales, cotizaciones y ventas en el CRM.</p>
+        <p class="projection-note">Fuente de solo lectura, calculada por Nexus. Si aparece el acceso, utiliza la clave configurada por la agencia. Solo se cruza el tráfico <code>google / cpc</code>.</p>
+        <iframe id="ga4-nexus-frame" title="GA4 de Tierra Films cruzado por Nexus con Google Ads y el CRM" data-src="https://nexus.limaretail.com/ga4/embed?slug=tierrafilms" referrerpolicy="no-referrer"></iframe>
+      </section>
+
       <!-- Constructor de enlaces etiquetados. No pide nada a ninguna API: arma las direcciones
            en el navegador y se copian al anuncio. Lo que escribas no se guarda al recargar. -->
 
@@ -400,21 +414,22 @@
     </div>
   </main>
 </div>
-<script src="js/alertas-core.js?v=1.44.0"></script>
-<script src="js/drive-sync.js?v=1.44.0"></script>
-<script src="js/objectives.js?v=1.44.0"></script>
-<script src="js/projections.js?v=1.44.0"></script>
-<script src="js/keywords.js?v=1.44.0"></script>
-<script src="js/search-insights.js?v=1.44.0"></script>
-<script src="js/segmentation.js?v=1.44.0"></script>
-<script src="js/report-week.js?v=1.44.0"></script>
-<script src="js/leads.js?v=1.44.0"></script>
+<script src="js/alertas-core.js?v=1.45.0"></script>
+<script src="js/drive-sync.js?v=1.45.0"></script>
+<script src="js/objectives.js?v=1.45.0"></script>
+<script src="js/projections.js?v=1.45.0"></script>
+<script src="js/keywords.js?v=1.45.0"></script>
+<script src="js/search-insights.js?v=1.45.0"></script>
+<script src="js/segmentation.js?v=1.45.0"></script>
+<script src="js/report-week.js?v=1.45.0"></script>
+<script src="js/leads.js?v=1.45.0"></script>
 <script src="js/crm-nexus.js?v=1"></script>
-<script src="js/utm-builder.js?v=1.44.0"></script>
-<script src="js/navigation.js?v=1.44.0"></script>
-<script src="js/sidebar.js?v=1.44.0"></script>
-<script src="js/notificaciones.js?v=1.44.0"></script>
-<script src="js/acciones.js?v=1.44.0"></script>
+<script src="js/ga4-nexus.js?v=1"></script>
+<script src="js/utm-builder.js?v=1.45.0"></script>
+<script src="js/navigation.js?v=1.45.0"></script>
+<script src="js/sidebar.js?v=1.45.0"></script>
+<script src="js/notificaciones.js?v=1.45.0"></script>
+<script src="js/acciones.js?v=1.45.0"></script>
 <script src="js/ads-visibility.js"></script>
 </body>
 </html>

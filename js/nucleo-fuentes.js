@@ -19,7 +19,5 @@
     })
     .declarar('crmFilas', () => window.TierraFilmsLeads?.results?.())
     .declarar('crmCargar', () => window.TierraFilmsLeads?.load?.())
-    .declarar('crmResumen', () => window.TIERRA_FILMS_CRM_RESUMEN || null)
-    .declarar('crmNombre', 'CRM de Tierra Films')
     .declarar('eventoDatos', 'tierra-films:data-ready');
 })();

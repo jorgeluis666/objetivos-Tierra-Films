@@ -7,8 +7,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # 07:20 de Lima, despues de las lecturas de Drive (06:30). El CRM de leads (scripts/fetch-crm-resumen.js) y los
-  # modulos del nucleo, como GA4, se leen al publicar: sin una publicacion diaria mostrarian lo de la ultima vez.
+  # 07:20 de Lima, despues de las lecturas de Drive (06:30).
   schedule:
     - cron: '20 12 * * *'
 
@@ -37,15 +36,6 @@ jobs:
       - name: Verificar los enlaces UTM
         run: node --test scripts/utm-builder.test.cjs
 
-      # CRM de leads para el cruce del modulo GA4 (apps-script/crm-resumen.gs, sobre la hoja que revisa Nexus).
-      # Solo agregados; queda en data/crm-resumen.local.json (ignorado por git) y viaja dentro del HTML cifrado.
-      # Si falla, avisa y el tablero se publica sin el.
-      - name: Leer el resumen del CRM
-        env:
-          TF_CRM_RESUMEN_URL: ${{ secrets.TF_CRM_RESUMEN_URL }}
-          TF_CRM_RESUMEN_TOKEN: ${{ secrets.TF_CRM_RESUMEN_TOKEN }}
-        run: node scripts/fetch-crm-resumen.js
-
       # Núcleo compartido (tablero-nucleo): los módulos comunes a todos los tableros, como GA4.
       # NUCLEO_REF (variable del repo) fija una versión; sin ella, la última de main.
       - name: Núcleo compartido
@@ -54,14 +44,6 @@ jobs:
           repository: jorgeluis666/tablero-nucleo
           ref: ${{ vars.NUCLEO_REF || 'main' }}
           path: nucleo
-
-      # Datos de los módulos del núcleo. Quedan en *.local.json (ignorados) y viajan solo dentro del HTML
-      # cifrado. Sin sus secrets el módulo muestra cómo conectarlo; nunca para la publicación.
-      - name: Datos del núcleo (GA4)
-        env:
-          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
-          GA4_CREDENTIALS: ${{ secrets.GA4_CREDENTIALS }}
-        run: node nucleo/scripts/datos.mjs
 
       - name: Build
         env:
@@ -78,8 +60,7 @@ jobs:
           node scripts/build.js
           # Ultimo control: lo que se sube tiene que ser la pantalla de acceso, no el tablero en claro.
           grep -q 'id="gate-payload"' dist/index.html || { echo "::error::dist/index.html no salio cifrado"; exit 1; }
-          if grep -qE 'TIERRA_FILMS_(RETAIL_DATA|DRIVE_SNAPSHOT|CRM|ALERTAS|GA4|CRM_RESUMEN)' dist/index.html; then echo "::error::dist/index.html trae los datos en claro"; exit 1; fi
-          if grep -q 'crm-resumen' dist/index.html; then echo "::error::dist/index.html menciona el archivo del CRM"; exit 1; fi
+          if grep -qE 'TIERRA_FILMS_(RETAIL_DATA|DRIVE_SNAPSHOT|CRM|ALERTAS|GA4)' dist/index.html; then echo "::error::dist/index.html trae los datos en claro"; exit 1; fi
           if [ -e dist/data ]; then echo "::error::dist/ no debe llevar data/"; exit 1; fi
 
       - uses: actions/upload-pages-artifact@v3

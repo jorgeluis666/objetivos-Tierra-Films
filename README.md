@@ -703,67 +703,17 @@ El iframe apunta a `/crm/embed?slug=tierrafilms`, requiere la sesión autorizada
 
 ## GA4 (tráfico × Google Ads × CRM)
 
-Pestaña **GA4** del panel lateral. El módulo viene del núcleo compartido de los tableros,
-[tablero-nucleo](https://github.com/jorgeluis666/tablero-nucleo): se mejora allí y llega a todas las marcas. Este
-tablero le da sus datos en `js/nucleo-fuentes.js` y lo ubica después de Leads en `tablero.config.json`. Sigue lo que pasa con cada clic de Google Ads una vez pagado:
+Pestaña **GA4** del panel lateral. Sigue lo que pasa con cada clic de Google Ads una vez pagado: cuántos llegan al
+sitio (GA4), cuánto se quedan, cuántos dejan un contacto y cuántos de esos son leads, cotizaciones y ventas en el CRM.
 
-```
-clics (Ads) → sesiones (GA4) → eventos clave (GA4) → leads reales (CRM) → calificados → ventas
-```
+**Lo calcula y lo muestra Nexus**; este tablero solo enmarca su vista de solo lectura
+(`https://nexus.limaretail.com/ga4/embed?slug=tierrafilms`, `js/ga4-nexus.js`), igual que el CRM conectado de Leads.
+No guarda ni procesa datos de GA4 ni del CRM, y no hay secrets de GA4 en este repositorio. Pide la misma clave que
+el CRM conectado.
 
-- **Google Ads**: inversión, clics, CTR y conversiones, de Gasto publicitario (`TierraFilmsGasto`).
-- **GA4**: sesiones, tiempo de permanencia (interacción por sesión), % de sesiones con interacción y eventos
-  clave de `google / cpc`, por campaña, por palabra clave (`utm_term={keyword}`) y por página de destino.
-- **CRM**: el de **Nexus** (origen «Google Ads») cuando está conectado; si no, lo que el cliente completa en Leads
-  (`TierraFilmsLeads.results()`). Ver [CRM de Nexus](#crm-de-nexus-en-el-cruce-de-ga4).
-- **Lectura**: avisa cuando menos del 60 % de los clics aparecen como sesión (página lenta, cookies, sufijo que se
-  pierde), cuando Google Ads y GA4 cuentan conversiones muy distintas, cuando GA4 cuenta muchos más contactos de
-  los que llegan al CRM, y cuando pocos leads califican. Con menos de 30 sesiones no juzga.
-- **Cruce por campaña**: GA4 trae el nombre de la campaña por el etiquetado automático (gclid) y el `utm_campaign`
-  del sufijo de URL, que es el **ID** de la campaña (`utm-tierra-films.md`). Con una sola campaña en el mes, todo el
-  tráfico `google / cpc` es suyo (la tabla lo dice). Con varias, lo que no se empareje por nombre queda como
-  «Sin cruzar» en vez de repartirse a ojo.
-
-Datos: el workflow *Publicar en GitHub Pages* descarga el núcleo y lee GA4 al publicar (`nucleo/scripts/datos.mjs`).
-Quedan en `data/ga4.local.json`, ignorado por git, y viajan solo dentro del HTML cifrado. Sin los secrets el módulo
-explica cómo activarlo, y el tablero se publica igual.
-
-Puesta en marcha (una vez):
-
-1. En GA4 → Admin → Acceso a la propiedad, dar rol **Lector** a una cuenta de servicio de Google Cloud con la API
-   *Google Analytics Data* activada.
-2. Secrets del repositorio: `GA4_PROPERTY_ID` (id **numérico** de la propiedad, en Admin → Detalles de la
-   propiedad; no el `G-…`) y `GA4_CREDENTIALS` (el JSON de la cuenta de servicio).
-3. Volver a publicar el tablero (después se publica solo a las 07:20 de Lima). Las pruebas del módulo están en
-   el núcleo: `npm test` en tablero-nucleo.
-
-Para que «Eventos clave» y la tasa signifiquen contactos, en GA4 deben estar marcados como evento clave solo los
-eventos de contacto (formulario, WhatsApp). La tabla «Eventos clave de google / cpc» muestra cuáles se cuentan.
-
-
-### CRM de leads en el cruce de GA4
-
-El embudo del CRM sale de la hoja **«Tierra Films - CRM revisión Nexus - ID Lead»** (pestaña `CRM`, una fila por lead;
-es la misma que Nexus espeja). Del origen **Google Ads** se toman leads, respondidos, brief logrado, cotizados y
-ganados, el monto ganado sin IGV y los leads por palabra clave. Los pasos son la **cohorte** del mes de ingreso del
-lead (los leads que entraron ese mes y lo que pasó con ellos), no eventos de meses distintos.
-
-- **Por campaña, cuando la hoja traiga `utm_campaign`.** Hoy esa columna (y `utm_term`, `gclid`) está vacía, así que
-  con una sola campaña en el mes las cifras son de ella y con varias van en una fila «Total Google Ads (CRM)». El
-  resumen ya devuelve `campaigns` por `utm_campaign`; completar esas columnas en la hoja es lo que desbloquea el cruce
-  exacto por campaña.
-- **Cómo llega**: el repositorio es público y la hoja lleva nombres, correos y teléfonos, así que nada de eso se
-  commitea. `apps-script/crm-resumen.gs` (solo lectura, dentro de la hoja) devuelve únicamente conteos y montos;
-  `scripts/fetch-crm-resumen.js` los lee en el workflow *Publicar en GitHub Pages* y los deja en
-  `data/crm-resumen.local.json` (ignorado por git, solo vive en el runner). El build lo incrusta en el HTML cifrado.
-  El lector rechaza una respuesta con campos personales.
-- **Instalación**: en la hoja, Extensiones > Apps Script, pegar `crm-resumen.gs` en un archivo nuevo, ejecutar
-  `crearToken()` (deja el token en el registro), Implementar > Aplicación web (ejecutar como «Yo», acceso «Cualquier
-  usuario») y copiar la URL `/exec`. Secrets del repositorio: `TF_CRM_RESUMEN_URL` y `TF_CRM_RESUMEN_TOKEN`.
-- **Frescura**: el tablero muestra la hoja de la última publicación. El workflow publica además una vez al día (07:20
-  Lima); una publicación a mano lo refresca al momento.
-- **Si falla** (secrets sin crear, token cambiado) no tumba el deploy: avisa con `::warning::` y el módulo cruza con la
-  hoja de Leads del tablero. La ficha del filtro dice cuál se está usando.
-
-El espejo de Nexus estuvo sin importar leads del 25 de noviembre al 12 de diciembre de 2026. Eso no afecta a esta
-lectura, que va directo a la hoja, pero un lead que falte en la hoja faltará aquí.
+- Cómo funciona, qué reglas sigue el cruce y cómo se activa un cliente: `docs/GA4.md` en el repositorio de Nexus.
+- Para que se vea: en Nexus, `ga4.enabled` y la propiedad de Tierra Films en `ga4.properties`, el permiso de Lector de
+  la cuenta de servicio en su propiedad de GA4 y `bin/sync-ga4.php` en el cron. Mientras tanto la pestaña muestra el
+  aviso de Nexus («GA4 no disponible» o «GA4 sin propiedad leída»).
+- El módulo GA4 del núcleo compartido (`tablero-nucleo`) está apagado aquí (`tablero.config.json`): el cruce con Ads y
+  CRM vive en Nexus y no se duplica.

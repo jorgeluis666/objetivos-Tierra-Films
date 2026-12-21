@@ -2,6 +2,6 @@
   "marca": "Tierra Films",
   "moneda": "S/.",
   "modulos": {
-    "ga4": { "activo": true, "despuesDe": "view-leads", "descripcion": "Tráfico × Ads × CRM" }
+    "ga4": { "activo": false, "descripcion": "GA4 lo cruza Nexus: la pestaña es un iframe de /ga4/embed (js/ga4-nexus.js)" }
   }
 }

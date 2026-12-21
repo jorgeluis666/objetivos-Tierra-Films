@@ -57,13 +57,6 @@ function main() {
     ? readFile('data/drive-snapshot.json').replace(/</g, '\\u003c')
     : 'null';
 
-  // CRM de la hoja (scripts/fetch-crm-resumen.js): solo agregados, nunca en el repositorio publico. El archivo
-  // *.local.json lo deja el paso previo del workflow y solo vive en el runner; sin el, GA4 cruza con Leads.
-  const nexusCrm = fs.existsSync(path.join(ROOT, 'data/crm-resumen.local.json'))
-    ? readFile('data/crm-resumen.local.json').replace(/</g, '\\u003c')
-    : 'null';
-  if (nexusCrm !== 'null') console.log('[build] CRM de la hoja incrustado (solo agregados)');
-
   // Los assets llevan ?v=<version> para evitar caches viejos, asi que el build ubica cada etiqueta
   // ignorando ese sufijo. Reemplazos con funcion: una cadena de reemplazo interpretaria "$'" o "$&"
   // dentro del codigo o de los datos.
@@ -105,7 +98,7 @@ function main() {
     console.warn(`[build] sin data/reglas.json: los avisos no se ordenan por hito (${error.message})`);
   }
 
-  html = html.replace('</head>', () => `<script>window.TIERRA_FILMS_RETAIL_DATA = ${data};window.TIERRA_FILMS_DRIVE_SNAPSHOT = ${snapshot};window.TIERRA_FILMS_CRM = ${crmJson};window.TIERRA_FILMS_ALERTAS = ${alertasJson};window.TIERRA_FILMS_REGLAS = ${reglasJson};window.TIERRA_FILMS_CRM_RESUMEN = ${nexusCrm};</script></head>`);
+  html = html.replace('</head>', () => `<script>window.TIERRA_FILMS_RETAIL_DATA = ${data};window.TIERRA_FILMS_DRIVE_SNAPSHOT = ${snapshot};window.TIERRA_FILMS_CRM = ${crmJson};window.TIERRA_FILMS_ALERTAS = ${alertasJson};window.TIERRA_FILMS_REGLAS = ${reglasJson};</script></head>`);
 
   try {
     fs.rmSync(DIST_DIR, { recursive: true, force: true });
