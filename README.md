@@ -708,8 +708,8 @@ sitio (GA4), cuánto se quedan, cuántos dejan un contacto y cuántos de esos so
 
 **Lo calcula y lo muestra Nexus**; este tablero solo enmarca su vista de solo lectura
 (`https://nexus.limaretail.com/ga4/embed?slug=tierrafilms`, `js/ga4-nexus.js`), igual que el CRM conectado de Leads.
-No guarda ni procesa datos de GA4 ni del CRM, y no hay secrets de GA4 en este repositorio. Pide la misma clave que
-el CRM conectado.
+No guarda ni procesa datos de GA4 ni del CRM, y no hay secrets de GA4 en este repositorio. Dentro del tablero no pide
+una segunda clave, igual que el CRM conectado.
 
 - Cómo funciona, qué reglas sigue el cruce y cómo se activa un cliente: `docs/GA4.md` en el repositorio de Nexus.
 - Para que se vea: en Nexus, `ga4.enabled` y la propiedad de Tierra Films en `ga4.properties`, el permiso de Lector de
