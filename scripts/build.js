@@ -3,6 +3,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const ROOT = path.join(__dirname, '..');
 const DIST_DIR = path.join(ROOT, 'dist');
@@ -25,7 +26,7 @@ function encryptPage(html, password) {
   const iv = crypto.randomBytes(12);
   const key = crypto.pbkdf2Sync(password.normalize('NFC'), salt, PBKDF2_ITERATIONS, 32, 'sha256');
   const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
-  const data = Buffer.concat([cipher.update(html, 'utf8'), cipher.final(), cipher.getAuthTag()]);
+  const data = Buffer.concat([cipher.update(zlib.gzipSync(html, { level: 9 })), cipher.final(), cipher.getAuthTag()]);
   const payload = JSON.stringify({
     iterations: PBKDF2_ITERATIONS,
     salt: salt.toString('base64'),

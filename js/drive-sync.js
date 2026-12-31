@@ -250,7 +250,14 @@
       const [y, m] = monthId.split('-').map(Number);
       const lastOfMonth = `${monthId}-${String(new Date(Date.UTC(y, m, 0)).getUTCDate()).padStart(2, '0')}`;
       const start = dates.length >= 2 ? (dates[0] > `${monthId}-01` ? dates[0] : `${monthId}-01`) : month.first;
-      const end = dates.length >= 2 ? (dates[1] < lastOfMonth ? dates[1] : lastOfMonth) : month.last;
+      const rangeEnd = dates.length >= 2 ? (dates[1] < lastOfMonth ? dates[1] : lastOfMonth) : month.last;
+      // El rango de la cabecera llega hasta fin de mes aunque el mes no haya terminado: un dia que aun no
+      // habia pasado al escribir el informe no es un dia en cero. Llega hasta la vispera (hora de Lima) o,
+      // si ya trae filas de ese mismo dia, hasta la ultima.
+      const written = Date.parse(sheet.modified || '');
+      const eve = Number.isFinite(written) ? new Date(written - 29 * 3600000).toISOString().slice(0, 10) : rangeEnd;
+      const covered = eve > month.last ? eve : month.last;
+      const end = covered < rangeEnd ? covered : rangeEnd;
       const campaigns = [...month.campaigns.values()].map(item => Object.assign(item, { cost: round(item.cost), impressions: Math.round(item.impressions) }));
       const totals = ['cost', 'clicks', 'conversions', 'impressions'].reduce((out, field) => Object.assign(out, { [field]: campaigns.reduce((sum, item) => sum + item[field], 0) }), {});
       totals.cost = round(totals.cost);

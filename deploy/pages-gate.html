@@ -106,6 +106,10 @@
   function show(rawKey, persistent) {
     return crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['decrypt'])
       .then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(payload.iv) }, key, bytes(payload.data)); })
+      // El tablero viaja comprimido (scripts/build.js): se infla despues de descifrarlo.
+      .then(function (packed) {
+        return new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      })
       .then(function (plain) {
         var value = JSON.stringify({ salt: payload.salt, key: toB64(rawKey) });
         try { sessionStorage.setItem(storageKey, value); } catch (e) {}
@@ -140,7 +144,7 @@
   var error = document.getElementById('gate-error');
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    if (!window.crypto || !crypto.subtle) { error.textContent = 'Este navegador no puede abrir el tablero.'; return; }
+    if (!window.crypto || !crypto.subtle || !window.DecompressionStream) { error.textContent = 'Este navegador no puede abrir el tablero.'; return; }
     submit.disabled = true;
     error.textContent = '';
     derive(input.value).then(function (rawKey) { return show(rawKey, remember.checked); }).catch(function () {
